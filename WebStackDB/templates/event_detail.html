@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} - Event Booking System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="event-detail-container">
+        <div class="event-detail-header">
+            <h1>{{ event.title }}</h1>
+            <span class="event-status status-{{ event.status }}">{{ event.status }}</span>
+        </div>
+        
+        <div class="event-detail-content">
+            <div class="event-info">
+                <h3>Event Information</h3>
+                <p class="event-description">{{ event.description }}</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Date:</strong>
+                        <span>{{ event.date }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Location:</strong>
+                        <span>{{ event.location }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Total Seats:</strong>
+                        <span>{{ event.seats }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Available Seats:</strong>
+                        <span>{{ event.available_seats }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="booking-section">
+                <h3>Book This Event</h3>
+                {% if session.user_id %}
+                    {% if event.available_seats > 0 %}
+                        <form method="POST" action="{{ url_for('book_event', event_id=event.id) }}">
+                            <p>Confirm your booking for this event</p>
+                            <button type="submit" class="btn btn-success btn-block">Book Now</button>
+                        </form>
+                    {% else %}
+                        <p class="sold-out">This event is fully booked</p>
+                    {% endif %}
+                {% else %}
+                    <p>Please <a href="{{ url_for('login') }}">login</a> to book this event</p>
+                {% endif %}
+                
+                <a href="{{ url_for('index') }}" class="btn btn-secondary btn-block">Back to Events</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

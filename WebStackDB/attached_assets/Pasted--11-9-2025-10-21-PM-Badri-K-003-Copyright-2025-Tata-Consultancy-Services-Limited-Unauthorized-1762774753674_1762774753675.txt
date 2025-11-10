@@ -1,0 +1,157 @@
+[11/9/2025 10:21 PM] Badri_K_003😏: Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Design and develop a responsive Online Event Booking and Management System using
+modern web technologies. The system will allow users to browse, book, and manage
+events, while providing organisers with tools to create and monitor their events.
+Project Objective
+Industry Project | Online Event Booking and Management
+[11/9/2025 10:21 PM] Badri_K_003😏: Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Context
+With the rise of virtual and hybrid events, there is a growing need for platforms that simplify
+event discovery, registration, and management. This project simulates a real-world event
+booking platform using full-stack web development.
+Background
+Web technologies like HTML, CSS, JavaScript, and backend frameworks (Node.js, Django, or
+PHP) enable the creation of dynamic, interactive, and scalable web applications. This project
+demonstrates how front-end and back-end components work together to deliver a seamless
+user experience.
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Brief
+The system should: • Allow users to register, log in, and browse upcoming events. • Enable event booking with confirmation and ticket generation. • Provide organizers with dashboards to create, edit, and track events. • Include admin features for managing users and events.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+[11/9/2025 10:22 PM] Badri_K_003😏: Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Industry Project | Online Event Booking and Management
+Project Guidelines
+Step-by-step Approach to Develop the Project
+1. System Design :Define user roles, Database schemas and design wireframes.
+2. Frontend Development: Create responsive pages.
+3. Backend Development: Implement server-side logic.
+4. Booking & ticketing logic: Logic for booking tickets.
+5. Admin Panel & testing: Create admin dashboards.
+System Design
+Frontend
+Development
+Backend
+Development
+Booking &
+Ticketing
+logic
+Admin Panel
+&Testing
+Step 1 – 10 Hrs Step 2 – 20 Hrs Step 3 – 25 Hrs Step 4 – 20 Hrs Step 5 – 15 Hrs
+[11/9/2025 10:22 PM] Badri_K_003😏: Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Tools & technology Requirements: • Front-End Environment: HTML, CSS, JavaScript (or React) • Back-End Environment: Python (Django/Flask) or Node.js
+• Database: SQLite / MySQL / MongoDB
+• Tools: VS Code, Postman, GitHub
+Pre-requisite
+Industry Project | Online Event Booking and Management
+[11/9/2025 10:23 PM] Badri_K_003😏: Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Milestones
+Industry Project | Online Event Booking and Management
+• Backend development • Booking & Ticketing logic
+• Admin panel & Testing
+Milestone 2
+• System Design
+• Frontend development
+Milestone 1
+Project Start Project End
+[11/9/2025 10:23 PM] Badri_K_003😏: Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Below are the steps explained in detail:
+Step 1 - System Design
+Objective: Define the architecture, user roles, and database schema. • Identify user roles: Guest, Registered User, Organizer, Admin. • Design database tables: • Users: id, name, email, password, role
+• Events: id, title, description, date, location, seats, organizer_id
+• Bookings: id, user_id, event_id, ticket_id
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 2 - Frontend development
+Objective: Define the architecture, user roles, and database schema. • Use HTML5, CSS3, and optionally JavaScript or React. • Pages to build: • Home page with event cards
+• Event detail page
+• Booking form
+• Organizer dashboard
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 2 - Frontend development (continued)
+//Example code snippet: Event card (HTML + CSS)
+<!-- index.html -->
+<div class="event-card">
+<h2>Music Fest 2025</h2>
+<p>Date: June 10, 2025</p>
+<p>Location: Mumbai</p>
+<a href="/event/1">View Details</a>
+</div>
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 3 - Backend development
+Objective: Implement server-side logic and database integration. • Use Flask (Python) or Node.js for backend. • Implement: • User registration/login
+• Event CRUD operations
+• Booking logic
+• Session management
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 3 - Backend development (continued)
+//Example code snippet- Flask route for event detail
+@app.route('/event/<int:event_id>')
+def event_detail(event_id):
+event = db.get_event_by_id(event_id) # Simulated DB call
+return render_template('event_detail.html', event=event)
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 4 - Booking & Ticketing logic
+Objective: Allow users to book events and generate ticket IDs. • Validate seat availability before booking. • Generate unique ticket ID. • Store booking in database. • Optionally send confirmation email.
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 4 - Booking & Ticketing logic (continued)
+// Example code snippet: Booking handler in Flask
+def book_event():
+event_id = request.form['event_id']
+user_id = session['user_id']
+ticket_id = f"TKT{event_id}{user_id}"
+db.save_booking(user_id, event_id, ticket_id)
+return f"Booking confirmed! Ticket ID: {ticket_id}"
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 5 - Admin Panel & Testing
+Objective: Provide admin tools and perform system testing
+Admin can: • View all events and bookings
+• Approve/reject events
+• Manage users
+Perform: • Unit testing of routes
+• Integration testing of booking flow
+• UI testing for responsiveness
+Copyright © 2025 Tata Consultancy Services Limited. Unauthorized duplication, reproduction,
+downloading, or screen capturing is strictly forbidden and may result in legal action.
+Project Guidelines
+Industry Project | Online Event Booking and Management
+Step 5 - Admin Panel & Testing (continued)
+// Example code snippet: Admin Dashboard route
+@app.route('/admin')
+def admin_dashboard():
+if session.get('role') != 'admin':
+return redirect('/login')
+events = db.get_all_events()
+return render_template('admin_dashboard.html', events=events)

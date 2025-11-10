@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Event Booking System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Admin Dashboard</h2>
+    
+    <div class="admin-section">
+        <h3>Event Management</h3>
+        <div class="dashboard-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Organizer ID</th>
+                        <th>Seats</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                        <tr>
+                            <td>{{ event.id }}</td>
+                            <td>{{ event.title }}</td>
+                            <td>{{ event.date }}</td>
+                            <td>{{ event.organizer_id }}</td>
+                            <td>{{ event.available_seats }}/{{ event.seats }}</td>
+                            <td><span class="status-badge status-{{ event.status }}">{{ event.status }}</span></td>
+                            <td class="actions">
+                                {% if event.status == 'pending' %}
+                                    <form method="POST" action="{{ url_for('approve_event', event_id=event.id) }}" style="display: inline;">
+                                        <button type="submit" class="btn btn-small btn-success">Approve</button>
+                                    </form>
+                                    <form method="POST" action="{{ url_for('reject_event', event_id=event.id) }}" style="display: inline;">
+                                        <button type="submit" class="btn btn-small btn-danger">Reject</button>
+                                    </form>
+                                {% else %}
+                                    <span>{{ event.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="admin-section">
+        <h3>User Management</h3>
+        <div class="dashboard-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('update_user_role', user_id=user.id) }}" style="display: inline;">
+                                    <select name="role" onchange="this.form.submit()" {% if user.id == session.user_id %}disabled{% endif %}>
+                                        <option value="user" {% if user.role == 'user' %}selected{% endif %}>User</option>
+                                        <option value="organizer" {% if user.role == 'organizer' %}selected{% endif %}>Organizer</option>
+                                        <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td class="actions">
+                                {% if user.id != session.user_id %}
+                                    <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}" style="display: inline;">
+                                        <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
+                                    </form>
+                                {% else %}
+                                    <span>Current User</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="admin-section">
+        <h3>Recent Bookings</h3>
+        <div class="dashboard-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Event</th>
+                        <th>Booking Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td><strong>{{ booking.ticket_id }}</strong></td>
+                            <td>{{ booking.user_name }}</td>
+                            <td>{{ booking.email }}</td>
+                            <td>{{ booking.title }}</td>
+                            <td>{{ booking.booking_date }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

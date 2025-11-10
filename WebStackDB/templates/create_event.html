@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Create Event - Event Booking System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <h2>Create New Event</h2>
+        <form method="POST" class="event-form">
+            <div class="form-group">
+                <label for="title">Event Title</label>
+                <input type="text" id="title" name="title" required placeholder="Enter event title">
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" required rows="5" placeholder="Describe your event"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">Event Date</label>
+                    <input type="datetime-local" id="date" name="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" required placeholder="Event location">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="seats">Total Seats</label>
+                <input type="number" id="seats" name="seats" required min="1" placeholder="Number of seats">
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create Event</button>
+                <a href="{{ url_for('organizer_dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
